@@ -4,10 +4,11 @@ import { useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
 import { useSessionState } from "@/hooks/useSessionState";
 import { useCursorHide } from "@/hooks/useCursorHide";
-import TerminalBoot from "./TerminalBoot";
+import TerminalPhase from "./TerminalPhase";
 import ImageSequence from "./ImageSequence";
-import TerminalClose from "./TerminalClose";
 import Epilogue from "./Epilogue";
+import { BOOT_LINES, CLOSE_LINES } from "@/lib/terminal-messages";
+import { BOOT_END_PAUSE, CLOSE_END_PAUSE } from "@/lib/constants";
 
 export default function Session() {
   const {
@@ -79,7 +80,7 @@ export default function Session() {
         )}
 
         {phase === "boot" && (
-          <TerminalBoot key="boot" onComplete={startImagery} />
+          <TerminalPhase key="boot" lines={BOOT_LINES} pauseDuration={BOOT_END_PAUSE} onComplete={startImagery} />
         )}
 
         {phase === "imagery" && (
@@ -92,7 +93,7 @@ export default function Session() {
         )}
 
         {phase === "closing" && (
-          <TerminalClose key="closing" onComplete={startEpilogue} />
+          <TerminalPhase key="closing" lines={CLOSE_LINES} pauseDuration={CLOSE_END_PAUSE} fadeIn onComplete={startEpilogue} />
         )}
 
         {phase === "epilogue" && (
