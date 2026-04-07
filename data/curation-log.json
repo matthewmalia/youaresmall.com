@@ -1,0 +1,64 @@
+[
+  {
+    "timestamp": "2026-03-01T05:11:18.816Z",
+    "seedsAttempted": 15,
+    "seedsCollected": 10,
+    "keywordImagesCollected": 119,
+    "rejectedByScoreFloor": 16,
+    "poolSize": 113,
+    "scoreFloor": 25,
+    "categories": {
+      "deep-cosmos": {
+        "count": 33,
+        "minScore": 25,
+        "maxScore": 85
+      },
+      "nebula": {
+        "count": 50,
+        "minScore": 25,
+        "maxScore": 135
+      },
+      "planetary": {
+        "count": 30,
+        "minScore": 25,
+        "maxScore": 80
+      }
+    },
+    "scoreRange": {
+      "min": 25,
+      "max": 135,
+      "median": 45
+    }
+  },
+  {
+    "timestamp": "2026-03-01T05:45:45.463Z",
+    "seedsAttempted": 15,
+    "seedsCollected": 10,
+    "keywordImagesCollected": 119,
+    "rejectedByScoreFloor": 16,
+    "poolSize": 113,
+    "scoreFloor": 25,
+    "categories": {
+      "deep-cosmos": {
+        "count": 33,
+        "minScore": 25,
+        "maxScore": 85
+      },
+      "nebula": {
+        "count": 50,
+        "minScore": 25,
+        "maxScore": 135
+      },
+      "planetary": {
+        "count": 30,
+        "minScore": 25,
+        "maxScore": 80
+      }
+    },
+    "scoreRange": {
+      "min": 25,
+      "max": 135,
+      "median": 45
+    }
+  }
+]

@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #e8e6e3;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-mono), monospace;
+  overflow: hidden;
+}
+
+::selection {
+  background: rgba(232, 230, 227, 0.15);
+}
+
+.cursor-hidden,
+.cursor-hidden * {
+  cursor: none !important;
+}
