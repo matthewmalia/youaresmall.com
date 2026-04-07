@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# You Are Small
 
-## Getting Started
+A minimalist, cinematic web experience that presents curated NASA space imagery through a terminal-style interface.
 
-First, run the development server:
+## Setup
+
+```bash
+npm install
+```
+
+### Environment Variables
+
+Create a `.env.local` file:
+
+```
+NASA_API_KEY=DEMO_KEY
+```
+
+The API key is only used by the image curation script. `DEMO_KEY` works for development but has rate limits — get a free key at [api.nasa.gov](https://api.nasa.gov/) for heavier use.
+
+## Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Image Curation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app serves images from a pre-curated pool (`data/image-pool.json`). To refresh the pool from NASA's API:
 
-## Learn More
+```bash
+npm run curate
+```
 
-To learn more about Next.js, take a look at the following resources:
+This fetches from the NASA Image and Video Library, filters by resolution, aspect ratio, and content, scores each image, and writes the results to the pool file.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Production Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+npm run start
+```
 
-## Deploy on Vercel
+## How It Works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The experience is a linear sequence:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Boot** — terminal-style typewriter text on a black screen
+2. **Imagery** — 8–11 NASA images, each with a fade-in → stillness → slow cinematic motion → fade-out lifecycle
+3. **Close** — terminal closing message
+4. **Epilogue** — session summary with share and replay options
+
+Navigation: **Space**, **Enter**, or **Right Arrow** to advance. **Touch** to skip on mobile.
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org) (App Router)
+- [Framer Motion](https://motion.dev)
+- [Tailwind CSS](https://tailwindcss.com)
+- TypeScript

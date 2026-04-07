@@ -6,44 +6,64 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **You Are Small** is a minimalist, cinematic web experience that presents curated NASA space imagery through a terminal-style interface. It is a portfolio piece — not a product. The goal is emotional impact through restraint, pacing, and scale.
 
-## Tech Stack (per PRD)
+## Tech Stack
 
-- Next.js (App Router)
-- Server-side API proxy for NASA image APIs
-- Framer Motion or custom animation system
-- Monospace typography (IBM Plex Mono, JetBrains Mono, or Space Mono)
+- Next.js 16 (App Router)
+- React 19
+- Framer Motion (cinematic image transitions and motion effects)
+- Tailwind CSS 4
+- JetBrains Mono (monospace typography)
+- TypeScript
 
 ## Architecture
 
 The app is a linear, session-based experience with these phases:
 
 1. **Terminal boot** — typed text on black background
-2. **Image sequence** — 8–11 curated NASA images, each with fade-in → stillness → slow cinematic motion → fade-out lifecycle (~25–30s per image)
-3. **Completion** — terminal-style closing message
-4. **Epilogue** — LLM-generated session summary, share interface, replay CTA
+2. **Image sequence** — 8–11 curated NASA images, each with fade-in → stillness → slow cinematic motion → fade-out lifecycle (~32s per image)
+3. **Terminal close** — closing typewriter sequence
+4. **Epilogue** — session summary, share button, replay CTA
 
-Key systems to build:
-- **Terminal renderer** — monospaced typewriter text effect
-- **Image sequence controller** — manages image lifecycle phases (fade, stillness, motion, fade-out) and session progression
-- **Overlay system** — sparse terminal messages appearing on ~10–20% of transitions
-- **Motion engine** — slow zoom/pan/drift effects on images
-- **Image pipeline** — query pack system fetching from NASA Image and Video Library API with filtering (resolution ≥4000px preferred, aspect ratio 1.4–2.2, negative keyword filtering) and quality scoring
+### Key Systems
+
+- **Terminal renderer** (`Typewriter.tsx`) — monospaced typewriter text effect with cursor blink
+- **Session orchestrator** (`Session.tsx`, `useSessionState.ts`) — state machine managing phase transitions (loading → boot → imagery → closing → epilogue)
+- **Image sequence controller** (`ImageSequence.tsx`, `ImageStage.tsx`) — manages per-image lifecycle phases (fade-in, stillness, motion, fade-out) with auto-advance and keyboard/touch skip
+- **Motion engine** (`CinematicImage.tsx`, `motion-presets.ts`) — 6 Framer Motion presets (zoom-in/out, pan-left/right, drift-up/down)
+- **Overlay system** (`Overlay.tsx`, `overlay-messages.ts`) — sparse procedural messages on ~15% of transitions
+- **Image pipeline** (`scripts/curate-images.ts`) — fetches from NASA Image and Video Library API, filters by resolution/aspect ratio/keywords, scores quality, writes to `data/image-pool.json`
+- **Session assembler** (`session-assembler.ts`) — weighted category sampling with minimums (5 nebula, 2 deep-cosmos, 1 planetary) and narrative pacing
+
+### API Routes
+
+- `GET /api/session` — assembles and returns a randomized image session from the curated pool
+
+## Commands
+
+- `npm run dev` — start dev server
+- `npm run build` — production build
+- `npm run lint` — ESLint
+- `npm run curate` — refresh image pool from NASA API (requires `NASA_API_KEY` in `.env.local`)
 
 ## Design Constraints
 
 - Full black background, off-white text only
 - No visible navigation, no UI chrome
-- Keyboard-first (Space/Enter/Right Arrow to advance)
+- Keyboard-first (Space/Enter/Right Arrow to advance); touch to skip on mobile
 - Cursor hidden during imagery
 - No abrupt transitions — all motion is slow, smooth, cinematic
 - Overlay messages use system/procedural tone, never emotionally direct
 
 ## Image Source
 
-- Primary: NASA Image and Video Library API (`images-api.nasa.gov`)
-- Secondary/optional: EPIC Earth imagery
-- Images cached in a curated pool with metadata (nasa_id, URL, dimensions, category, score)
-- Sessions assembled with narrative pacing and category diversity requirements
+- NASA Image and Video Library API (`images-api.nasa.gov`)
+- Images cached in `data/image-pool.json` with metadata (nasa_id, URL, dimensions, category, score)
+- Pool filters: resolution ≥4000px preferred, aspect ratio 1.4–2.2, negative keyword blacklist
+- Three categories: nebula, deep-cosmos, planetary
+
+## Environment Variables
+
+- `NASA_API_KEY` — used only by `npm run curate` script (not needed at runtime; set `DEMO_KEY` for development)
 
 ## Todo
 
